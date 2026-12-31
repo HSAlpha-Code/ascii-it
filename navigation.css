@@ -186,175 +186,244 @@
   left: 41%;
   width: 10px;
 }
-.twinkle {
-  width: 11px;
-  color: var(--ridge);
+.stripe .landscape,
+.stripe .landscape:is(:hover, :active) {
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  --cat: 46px;
+  --prize: 23px;
 }
-.twinkle.tiny {
-  left: 34%;
-  bottom: 55%;
-  width: 9px;
+.stripe .landscape:focus-visible {
+  outline: 2px solid var(--ridge);
+  outline-offset: 3px;
 }
-.twinkle.star {
-  color: var(--blue);
-  bottom: 50%;
-  width: 14px;
-  left: calc(50% + 39px);
+.chase-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.twinkle.pair {
-  bottom: 34%;
-  left: calc(50% + 55px);
-  width: 8px;
+.scenery .puff {
+  opacity: 0.76;
 }
-.mascot {
-  width: 48px;
-  left: calc(50% - 24px);
+.scenery .p1 {
+  left: 12%;
+  bottom: 67%;
+  width: 33px;
+}
+.scenery .p2 {
+  right: 13%;
+  bottom: 70%;
+}
+.scenery .mascot {
+  width: var(--cat);
+  left: 50%;
+  translate: -50% 0;
   color: var(--blue);
   transform-origin: center bottom;
+  transform: scaleX(var(--facing, 1));
   overflow: visible;
 }
 .tail {
   transform-origin: 10px 11px;
 }
-.landscape:hover .tail {
+.landscape:is(:hover, :focus-visible) .tail {
   animation: wag 0.56s steps(3) infinite alternate;
 }
-.landscape:hover .star {
-  animation: glint 0.68s steps(4) infinite alternate;
+.scenery .star {
+  width: var(--prize);
+  left: var(--goal);
+  translate: -50% 50%;
+  bottom: calc(var(--cat) * 0.71);
+  overflow: visible;
+  filter: drop-shadow(0 2px 0 #c776151f);
 }
-.love {
+.landscape:is(:hover, :focus-visible) .star {
+  animation: float-star 1s steps(5) infinite alternate;
+}
+.landscape.missed .star {
+  animation: beckon 0.31s ease-out;
+}
+.tally {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 2%;
+  color: var(--blue);
+  font:
+    600 13px/1 Plex,
+    monospace;
+  letter-spacing: 0;
+  align-items: center;
+  gap: 4px;
+}
+.tally:not(:empty) {
+  display: flex;
+}
+.tally:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 25%,
+    75% 25%,
+    75% 40%,
+    100% 40%,
+    100% 60%,
+    75% 60%,
+    75% 75%,
+    60% 75%,
+    60% 100%,
+    40% 100%,
+    40% 75%,
+    25% 75%,
+    25% 60%,
+    0 60%,
+    0 40%,
+    25% 40%,
+    25% 25%,
+    40% 25%
+  );
+}
+.reward {
+  display: none;
+  left: var(--caught);
+  bottom: calc(var(--cat) * 0.65);
+  translate: -50% 0;
+  position: absolute;
+  color: #e6920b;
+  font:
+    600 14px/1 Plex,
+    monospace;
+  letter-spacing: 0;
+}
+.reward:before,
+.reward:after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  top: 6px;
+  background: #ffc32b;
+  box-shadow: 5px -8px 0 -1px #ffa519;
+}
+.reward:before {
+  right: calc(100% + 7px);
+}
+.reward:after {
+  left: calc(100% + 7px);
+}
+.caught .reward {
+  display: block;
+  animation: rise 0.53s both;
+}
+.scenery .love {
+  display: none;
+}
+.bonus .reward {
+  color: transparent;
+}
+.bonus .love {
+  display: block;
   color: #f14688;
-  opacity: 0;
-  width: 16px;
-  left: calc(50% + 40px);
-}
-.landscape.leap .mascot {
-  animation: pounce 1.22s both;
-}
-.landscape.leap .star,
-.landscape.leap .pair {
-  animation: collect 1.22s both;
-}
-.landscape.leap .love {
-  animation: heart 1.22s both;
+  width: 17px;
+  left: 0;
+  bottom: 0;
 }
 @keyframes wag {
   to {
     transform: rotate(33deg);
   }
 }
-@keyframes glint {
+@keyframes float-star {
   to {
-    transform: scale(0.7);
+    transform: translateY(-4px);
   }
 }
-@keyframes pounce {
-  0%,
-  100% {
-    transform: none;
-  }
-  10% {
-    transform: scale(1.1, 0.78);
-  }
-  32% {
-    transform: translate(35px, -15px);
-  }
-  46% {
-    transform: translate(40px) scale(1.06, 0.86);
-  }
-  60% {
-    transform: translate(40px) scaleX(-1);
-  }
-  80% {
-    transform: translate(12px, -9px) scaleX(-1);
-  }
-  92% {
-    transform: scaleX(-1);
-  }
-}
-@keyframes collect {
-  0%,
-  25%,
-  100% {
-    opacity: 1;
-  }
-  30%,
-  94% {
-    opacity: 0;
-  }
-}
-@keyframes heart {
-  0%,
-  30%,
-  88%,
-  100% {
-    opacity: 0;
-    bottom: 50%;
-  }
-  44%,
-  70% {
-    opacity: 1;
-    bottom: 87%;
-  }
-}
-@container (max-width:530px) {
-  .t3,
-  .puff.p2,
-  .twinkle.tiny {
-    display: none;
-  }
-  .grove {
-    width: 38px;
-  }
-  .puff.p1 {
-    left: 21%;
-  }
-  .t1 {
-    left: 33%;
-  }
-  .t2 {
-    right: 17%;
-  }
-}
-@container (max-width:360px) {
-  .grove,
-  .tuft {
-    display: none;
-  }
-  .puff.p1 {
-    width: 27px;
-    left: 8%;
-    bottom: 35%;
-  }
-}
-@container (max-width:180px) {
-  .scenery svg:not(.mascot, .love),
-  .scenery:before,
-  .scenery:after {
-    display: none;
-  }
-  .scenery .mascot {
-    width: 39px;
-    left: calc(50% - 20px);
-    bottom: 9%;
-  }
-  .landscape.leap .mascot {
-    animation: hop 1s;
-  }
-  .love {
-    left: calc(50% - 6px);
-    width: 11px;
-  }
-}
-@keyframes hop {
-  25% {
-    transform: scale(1.1, 0.8);
-  }
+@keyframes beckon {
   50% {
-    transform: translateY(-7px);
+    transform: scale(1.35);
   }
-  75% {
-    transform: scale(0.94, 1.09);
+}
+@keyframes rise {
+  from {
+    transform: translateY(0) scale(0.8);
+  }
+  45% {
+    transform: translateY(-7px) scale(1.07);
+  }
+  78% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@container (max-width:540px) {
+  .t3,
+  .puff.p1 {
+    display: none;
+  }
+  .scenery .grove {
+    width: 33px;
+  }
+  .scenery .grove1 {
+    left: 1%;
+  }
+  .scenery .grove2 {
+    right: 1%;
+  }
+  .scenery .p2 {
+    right: 3%;
+    width: 23px;
+  }
+  .scenery {
+    --prize: 21px;
+    --cat: 40px;
+  }
+}
+@container (max-width:300px) {
+  .scenery .grove {
+    width: 23px;
+  }
+  .scenery .tuft,
+  .scenery .p2 {
+    display: none;
+  }
+  .scenery {
+    --cat: 34px;
+    --prize: 19px;
+  }
+  .tally {
+    left: 0;
+    font-size: 11px;
+    gap: 2px;
+  }
+}
+@media (max-height: 810px), (max-width: 720px) {
+  .stripe .landscape .scenery {
+    --cat: 35px;
+    --prize: 20px;
+  }
+  .scenery .grove {
+    width: min(30px, 10cqw);
+  }
+  .scenery .puff {
+    width: 22px;
+  }
+}
+@container (max-width: 215px) {
+  .stripe .landscape .scenery {
+    --cat: 30px;
+    --prize: 17px;
   }
 }
 @media (max-width: 900px) {
@@ -402,13 +471,22 @@
     width: 111px;
   }
 }
+@media (max-width: 540px) {
+  .stripe {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 2px;
+  }
+  .stripe .landscape,
+  .stripe .landscape:is(:hover, :active) {
+    order: 3;
+    flex: 0 0 100%;
+    height: 52px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .stripe * {
     animation: none !important;
     transition: none !important;
-  }
-  .landscape.leap .love {
-    opacity: 1;
-    bottom: 85%;
   }
 }

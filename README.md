@@ -12,6 +12,10 @@ Convert a photo to text art without sending it to a server. Drop, paste or selec
 
 Each page includes its own converter and examples of how to use the result. Photos stay in the tab. The tools also work from the local build.
 
+## Star chase
+
+Click or tap anywhere to the left or right of the pixel cat to chase the gold star. You can also focus the game and use the arrow keys. Collect five stars to see a heart. The score resets on a new page and stays out of the usage report.
+
 ## Crop and convert
 
 - Drag a corner or choose a preset. Move the frame to recompose the picture. Arrow keys move the focused frame or corner one pixel at a time. Hold Shift for ten pixels.
