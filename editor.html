@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{hash}'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{hash}'; connect-src {collector}; form-action 'none'; base-uri 'none'; object-src 'none'">
 {seo}
 <link rel="icon" href="data:image/svg+xml,{favicon}">
 <style>{fonts}
@@ -114,7 +114,7 @@
  </section>
  <section id="safety" hidden>
   <h3>{icon:ShieldCheck} Your photos stay on this device</h3><p>ASCII IT converts images inside this tab. You can disconnect from the internet and keep working. All fonts, controls and the sample are built into this file.</p>
-  <h3>{icon:HardDrive} No saved photo history</h3><p>The editor uses temporary memory. Remove the image with the × beside its name, reload or close the tab to clear the session. No account, cookies or analytics.</p>
+  <h3>{icon:HardDrive} No saved photo history</h3><p>The editor uses temporary memory. Remove the image with the × beside its name, reload or close the tab to clear the session. No account or cookies. Online, we count visits, conversions and exports without visitor IDs. Turn on Global Privacy Control or Do Not Track to opt out.</p>
   <h3>{icon:Clipboard} You choose what leaves</h3><p>Exports contain the rendered art without the original photo or its camera metadata. Copies and downloads can remain in your clipboard history or synced folders. Share them with care.</p>
   <details><summary>Open source notices</summary><pre>{notices}</pre></details>
  </section>

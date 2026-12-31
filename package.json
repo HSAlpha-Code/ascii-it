@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "Free local image to ASCII editor and site",
   "scripts": {
-    "test": "node site-test.cjs && node test.cjs",
-    "build": "node build.cjs"
+    "test": "node site-test.cjs && node activity-test.cjs && node test.cjs",
+    "build": "node build.cjs",
+    "stats": "node report.cjs",
+    "package:worker": "npm run build && node package-worker.cjs"
   },
   "keywords": [],
   "author": "",

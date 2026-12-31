@@ -18,14 +18,17 @@ const pages = {
     'Learn how ASCII IT processes photos locally, what stays on your device and how website hosting and advertising work.',
   ],
 }
+const guides = require('./guides.cjs')
+for (const guide of guides) pages[guide.slug] = [guide.title + ' · ASCII IT', guide.description]
 function seo(key) {
+  const app = key === 'editor' || guides.some((g) => g.slug === key)
   const [title, description] = pages[key],
     url = origin + '/' + key,
     image = origin + '/share.png'
   const card = 'ASCII IT pixel lettering and a kitten drawn with blue ASCII characters'
   const schema = {
     '@context': 'https://schema.org',
-    '@type': key === 'editor' ? 'WebApplication' : 'WebPage',
+    '@type': app ? 'WebApplication' : 'WebPage',
     name: key === 'editor' ? 'ASCII IT' : title,
     url,
     description,
@@ -33,7 +36,7 @@ function seo(key) {
     inLanguage: 'en',
     isAccessibleForFree: true,
   }
-  if (key === 'editor')
+  if (app)
     Object.assign(schema, {
       applicationCategory: 'DesignApplication',
       operatingSystem: 'Any',

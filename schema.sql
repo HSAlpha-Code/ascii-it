@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS daily_counts (
+  day TEXT NOT NULL DEFAULT CURRENT_DATE,
+  page TEXT NOT NULL,
+  metric TEXT NOT NULL,
+  total INTEGER NOT NULL DEFAULT 1 CHECK(total > 0),
+  PRIMARY KEY (day, page, metric)
+) WITHOUT ROWID;

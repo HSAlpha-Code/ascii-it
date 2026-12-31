@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {seo}
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{hash}'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{hash}'; connect-src {collector}; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,{favicon}">
 <style>
 {fonts}
@@ -56,6 +56,7 @@ article{max-width:770px;margin:34px auto 72px}article h2{font-size:30px;margin-b
 @media(max-width:740px){.adspace .adsbygoogle{max-width:468px;height:60px}}
 @media(max-width:510px){.adspace .adsbygoogle{max-width:320px;height:50px}}
 footer{gap:15px 24px;flex-wrap:wrap;padding:22px 0;height:auto;justify-content:center}footer details{margin:0}footer a{font-weight:550;text-decoration:none}footer a:hover{text-decoration:underline}
+{linksCss}
 {navcss}</style></head>
 <body>
 <header><nav class="stripe" aria-label="Main">
@@ -80,6 +81,7 @@ footer{gap:15px 24px;flex-wrap:wrap;padding:22px 0;height:auto;justify-content:c
 <div class="buttons" aria-label="Try a style"><button aria-pressed="true">Classic</button><button>Blocks</button><button>Dots</button><button>Binary</button></div>
 </figure>
 </section>
+{links}
 <div id="included" class="info">
 <div><h2>{icon:SlidersHorizontal}Find your style</h2><p>Try the styles on the kitten. In the editor, add your own characters, tune the shadows or keep the colors of the original photo.</p></div>
 <div><h2>{icon:WandSparkles}Make it fit</h2><p>Set a line width and character limit. ASCII IT redraws a smaller copy and adds code fences for Discord or GitHub.</p></div>
@@ -92,7 +94,7 @@ footer{gap:15px 24px;flex-wrap:wrap;padding:22px 0;height:auto;justify-content:c
 <details><summary>How do I keep the spacing when I paste?</summary><p>Choose Copy → Fit for paste. For a narrow chat, try 36 columns. For a GitHub README, try 80. The editor resamples the image at the new width, preserving its shape. Cutting long lines into shorter ones would split the drawing.</p><p>Use a fixed-width font and turn off line wrapping. If the destination collapses spaces or uses a proportional font, copy a PNG instead.</p></details>
 <details><summary>Which style should I choose?</summary><p>Classic and Binary use printable ASCII. Choose Blocks for chunky gradients or Dots for finer contours. Both of those styles use Unicode, so a missing font can turn the drawing into empty squares. A PNG will keep the marks intact.</p></details>
 <details><summary>Can I use ASCII IT offline?</summary><p>Yes. <a href="editor.html" download="ASCII-IT.html">Save the free editor</a> and open the HTML file in a current desktop browser. The fonts and the sample image are included. Clipboard permissions vary by browser. File exports work without clipboard access.</p></details>
-<details id="privacy"><summary>Privacy and advertising</summary><p>The editor runs in its own page. It never sends photos, filenames or artwork to us or an ad service. The editor includes no third-party scripts. Downloads and clipboard items may remain on your device. As with other websites, your browser sends ordinary page requests to the website host.</p>{advertising}</details>
+<details id="privacy"><summary>Privacy and advertising</summary><p>The editor runs in its own page. It never sends photos, filenames or artwork to us or an ad service. The editor includes no third-party scripts. We count visits, conversions and exports without visitor IDs. <a href="privacy.html">How usage counts work</a>. Downloads and clipboard items may remain on your device. As with other websites, your browser sends ordinary page requests to the website host.</p>{advertising}</details>
 </article>
 </main>
 <footer>ASCII IT<a href="editor.html" rel="noreferrer">Open editor</a><a href="terms.html">Terms and conditions</a><a href="privacy.html">Privacy</a><a href="https://github.com/HSAlpha-Code/ascii-it" rel="noreferrer">GitHub</a><details><summary>Open source notices</summary><pre>{notices}</pre></details></footer>

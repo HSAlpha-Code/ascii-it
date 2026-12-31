@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>ASCII IT · Usage report</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f6fc;color:#191b2c;width:min(1100px,92%);padding:38px 0;font:15px/1.5 system-ui,sans-serif;letter-spacing:-.018em;font-variant-numeric:tabular-nums}
+header,.row,.cards,.split,.dates{display:flex;gap:16px;align-items:center;justify-content:space-between}
+header,.row{flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:-.055em}h2{font-size:18px;letter-spacing:-.035em}b,small{font:700 13px monospace;color:#4146ff}
+select,section,.cards div{border:1px solid #dedff0;border-radius:18px;background:white;padding:22px}
+select{font:inherit;padding:9px 14px;border-radius:10px}
+.cards,.split,section,footer{margin-top:18px}.cards,.split{align-items:stretch}.cards div{flex:1}
+strong{display:block;font-size:32px;letter-spacing:-.05em}.cards div:last-child{background:#4146ff;color:white}
+.split section{margin:0;flex:1;overflow:auto}.split section:first-child{flex:1.6}
+table{width:100%;text-align:right;font-size:14px;border-collapse:collapse;margin-top:12px}
+th,td{padding:9px 5px;border-bottom:1px solid #eee;white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}
+th,p,footer,.dates{color:#586079;font-size:13px}#chart{height:150px;display:flex;gap:3px;align-items:end;margin:15px 0 5px;background:repeating-linear-gradient(0deg,#efeff8 0 1px,transparent 1px 33.333%);position:relative}
+.day{flex:1;max-width:100%;position:relative;background:#cbd0ff}.day i{background:#4146ff;width:100%;position:absolute;bottom:0;left:0}
+#empty{position:absolute;width:100%;text-align:center;top:45%;color:#586079}
+footer{padding:0 5px}footer p{margin-bottom:9px}
+@media(max-width:780px){.split{flex-direction:column}.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}section,.cards div{padding:15px}.cards div{font-size:13px}strong{font-size:26px}}
+</style></head>
+<body>
+<header><div><b>ASCII IT / PRIVATE REPORT</b><h1>From image to export</h1><p id="date"></p></div>
+<select aria-label="Report range" id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></header>
+<div class="cards">
+<div>Tool visits<strong id="views"></strong></div>
+<div>Converted an image<strong id="uses"></strong></div>
+<div>Copied or downloaded<strong id="saves"></strong></div>
+<div>Export rate<strong id="rate"></strong></div>
+</div>
+<section><div class="row"><h2>Daily activity</h2><p><span style="color:#858afc">■</span> Converted &nbsp; <span style="color:#4146ff">■</span> Exported · UTC</p></div>
+<div id="chart"></div><div class="dates"><span id="from"></span><span id="to"></span></div></section>
+<div class="split"><section><h2>Where people use the tool</h2><p id="home"></p><table><thead><tr><th>Page</th><th>Visits</th><th>Converted</th><th>Exported</th><th>Rate</th></tr></thead><tbody id="pages"></tbody></table></section>
+<section><h2>All export actions</h2><p>Includes repeat copies and downloads.</p><table><tbody id="formats"></tbody></table></section></div>
+<footer>
+<p>Each visible tool page counts once per load. Conversions and exports count once per load, only for visitors’ own images. Reloads and visits to another tool count again. The export rate divides visits with an export by visits with a conversion. It does not identify unique people.</p>
+<p>Exports include successful clipboard writes and downloads started. Manual copying, sample art, offline use and privacy opt-outs are excluded. Blocked or simulated requests and visits crossing midnight can affect totals.</p>
+<p>For fresh data, open <b>Refresh analytics.cmd</b> in the project folder or run <b>npm run stats</b> and reopen this report. Only this device receives the snapshot.</p>
+</footer>
+<script>
+const {rows,stamp}=/*DATA*/
+const $=id=>document.getElementById(id)
+const date=n=>new Date(Date.parse(stamp)-86400000*n).toISOString().slice(0,10)
+const pages={editor:'Full editor',discord:'Discord',github:'GitHub',terminal:'Terminal',png:'Transparent PNG'}
+const formats={plain:'Plain text',fitted:'Fitted text / Markdown',formatted:'Rich text',image:'Copied image',png:'PNG download',txt:'TXT download',html:'HTML download'}
+const fmt=n=>n.toLocaleString('en-US')
+const rate=(e,c)=>c?(100*e/c).toFixed(1)+'%':'—'
+function row(id,values){
+ const tr=$(id).insertRow()
+ for(const value of values)tr.insertCell().textContent=value
+}
+function draw(){
+ const n=Number($('range').value)
+ const data=rows.filter(r=>r.day>=date(n-1)&&r.day<=date(0))
+ const sum=(metric,page,day)=>data.reduce((v,r)=>r.metric===metric&&(page?r.page===page:Object.hasOwn(pages,r.page))&&(!day||day===r.day)?v+r.total:v,0)
+ $('date').textContent='Snapshot saved '+stamp.slice(0,16).replace('T',' ')+' UTC'
+ $('views').textContent=fmt(sum('view'))
+ $('uses').textContent=fmt(sum('converted'))
+ $('saves').textContent=fmt(sum('exported'))
+ $('rate').textContent=rate(sum('exported'),sum('converted'))
+ $('home').textContent=fmt(sum('view','home'))+' homepage views, counted separately.'
+ for(const id of ['pages','formats','chart'])$(id).replaceChildren()
+ for(const [k,name] of Object.entries(pages)){
+   const c=sum('converted',k),e=sum('exported',k)
+   row('pages',[name,fmt(sum('view',k)),fmt(c),fmt(e),rate(e,c)])
+ }
+ for(const [k,name] of Object.entries(formats))row('formats',[name,fmt(sum(k))])
+ const days=Array.from({length:n},(_,i)=>date(n-1-i))
+ const bars=days.map(day=>[day,sum('converted',null,day),sum('exported',null,day)])
+ const max=Math.max(...bars.map(([,a,b])=>Math.max(a,b)))
+ if(!max)$('chart').innerHTML='<span id="empty">No conversions recorded in this period</span>'
+ for(const [day,c,e] of bars){
+   const bar=document.createElement('div'),ink=document.createElement('i')
+   bar.className='day'
+   bar.title=day+' · '+c+' converted · '+e+' exported'
+   bar.style.height=100*Math.max(c,e)/(max||1)+'%'
+   ink.style.height=100*e/(Math.max(c,e)||1)+'%'
+   bar.append(ink)
+   $('chart').append(bar)
+ }
+ $('from').textContent=days[0]
+ $('to').textContent=date(0)
+}
+$('range').onchange=draw
+draw()
+</script></body></html>

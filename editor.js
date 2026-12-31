@@ -11,7 +11,9 @@ import {
   dimensions,
   background,
 } from './engine.js'
+import { counter } from './metrics.mjs'
 import { readPhoto } from './read.js'
+const activity = counter('editor')
 
 const $ = (id) => document.getElementById(id),
   all = (s) => [...document.querySelectorAll(s)]
@@ -404,6 +406,7 @@ function useImage(img, name, example) {
   sync()
   showOriginal(false)
   render()
+  if (!example) activity.converted()
 }
 async function handle(file) {
   if (!file) return
@@ -493,7 +496,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('focusin', (e) => {
   if (!e.target.closest('.copywrap')) closeMenu()
 })
-async function copyText(text, markup) {
+async function copyText(text, markup, adjusted = false) {
+  const real = !isSample
   closeMenu()
   try {
     if (markup)
@@ -504,7 +508,7 @@ async function copyText(text, markup) {
         }),
       ])
     else await navigator.clipboard.writeText(text)
-    const adjusted = !!fitted
+    if (real) activity.output(markup ? 'formatted' : adjusted ? 'fitted' : 'plain')
     dismiss()
     toast(
       markup
@@ -530,9 +534,11 @@ function png(size, transparent) {
   )
 }
 on('image', async () => {
+  const real = !isSample
   closeMenu()
   try {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': png(2560, false) })])
+    if (real) activity.output('image')
     toast('Image copied · Spacing preserved')
   } catch {
     openExport('png')
@@ -617,7 +623,7 @@ function openFit() {
 on('smart', openFit)
 on('tryFit', openFit)
 on('fitCopy', () => {
-  if (fitted) copyText(fitted.text)
+  if (fitted) copyText(fitted.text, null, true)
 })
 function showExport() {
   for (const b of all('#formats button')) set(b, b.dataset.type === format)
@@ -665,7 +671,8 @@ on('alpha', () => {
   showExport()
 })
 on('download', async () => {
-  const ext = format
+  const ext = format,
+    real = !isSample
   try {
     const html =
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;unsafe-inline&#39;"><title>ASCII IT artwork</title><body>'
@@ -680,6 +687,7 @@ on('download', async () => {
     link.download = 'ascii-it-' + grid.cols + 'x' + grid.rows + '.' + ext
     document.body.append(link)
     link.click()
+    if (real) activity.output(ext)
     link.remove()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
     dismiss()

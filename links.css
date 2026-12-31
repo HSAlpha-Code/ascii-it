@@ -1,0 +1,41 @@
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 0 42px;
+}
+.shortcuts a {
+  flex: 1 1 210px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 17px;
+  border-radius: 14px;
+  background: #f6f7ff;
+  color: #202036;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.shortcuts a:hover {
+  background: #eaecff;
+  color: var(--blue);
+}
+.shortcuts svg {
+  color: var(--blue);
+  width: 19px;
+  height: 19px;
+}
+.shortcuts svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+@media (max-width: 550px) {
+  .shortcuts {
+    gap: 7px;
+  }
+  .shortcuts a {
+    padding: 14px;
+  }
+}

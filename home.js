@@ -1,4 +1,6 @@
 import './navigation.js'
+import { counter } from './metrics.mjs'
+counter('home')
 import { convert, defaults, paint } from './engine.js'
 const image = document.getElementById('photo'),
   canvas = document.getElementById('demo')

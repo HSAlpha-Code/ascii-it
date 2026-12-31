@@ -4,6 +4,22 @@ const fs = require('node:fs'),
 const read = (name) => fs.readFileSync(name, 'utf8')
 const data = (name) => fs.readFileSync(name).toString('base64')
 const icons = require('lucide')
+const { origin } = require('./seo.cjs')
+const guides = require('./guides.cjs')
+const define = { __HOST__: JSON.stringify(new URL(origin).hostname) }
+function links(current) {
+  return (
+    '<div class="shortcuts">' +
+    guides
+      .filter((g) => g !== current)
+      .map(
+        (g) =>
+          '<a href="' + g.slug + '.html">' + icon(g.icon) + g.name + icon('ArrowUpRight') + '</a>',
+      )
+      .join('') +
+    '</div>'
+  )
+}
 function icon(name) {
   const svg = icons[name]
     .map(
@@ -28,6 +44,7 @@ const license = ['@fontsource-variable/inter', '@fontsource/ibm-plex-mono', 'luc
   .join('\n')
 const js = buildSync({
   entryPoints: ['editor.js'],
+  define,
   minify: true,
   write: false,
   bundle: true,
@@ -56,6 +73,7 @@ const logo = read('cat.svg')
 const masthead = read('masthead.html')
 const html = read('editor.html')
   .replace('{seo}', seo('editor'))
+  .replace('{collector}', origin + '/count')
   .replace(
     '{terms}',
     () =>
@@ -85,6 +103,7 @@ fs.mkdirSync('dist', { recursive: true })
 fs.writeFileSync('dist/ASCII-IT.html', html)
 const demo = buildSync({
   entryPoints: ['home.js'],
+  define,
   minify: true,
   write: false,
   bundle: true,
@@ -125,6 +144,9 @@ function homepage({ publisher, slot, enabled }) {
   </aside>`
   }
   return template
+    .replace('{collector}', origin + '/count')
+    .replace('{linksCss}', () => read('links.css'))
+    .replace('{links}', () => links())
     .replaceAll(/\{icon:(\w+)\}/g, (_, k) => icon(k))
     .replace('{masthead}', () => masthead)
     .replace('{navcss}', () => read('navigation.css'))
@@ -150,6 +172,7 @@ else fs.rmSync('dist/public/ads.txt', { force: true })
 writeFiles('dist/public')
 const navScript = buildSync({
   entryPoints: ['navigation.js'],
+  define,
   minify: true,
   write: false,
   bundle: true,
@@ -172,5 +195,40 @@ for (const [page, title] of [
     .replace('{fonts}', fonts)
     .replace('{script}', () => navScript)
   fs.writeFileSync('dist/public/' + page + '.html', policy)
+}
+const guideJS = buildSync({
+  entryPoints: ['guide.js'],
+  define,
+  bundle: true,
+  minify: true,
+  charset: 'utf8',
+  write: false,
+  target: 'es2022',
+}).outputFiles[0].text
+for (const guide of guides) {
+  const params = {
+    ...guide,
+    iconName: guide.icon,
+    seo: seo(guide.slug),
+    collector: origin + '/count',
+    fonts,
+    css: read('guide.css'),
+    linksCss: read('links.css'),
+    links: links(guide),
+    navcss: read('navigation.css'),
+    masthead,
+    favicon: encodeURIComponent(logo),
+    photo: data('kitten.jpg'),
+    hash: crypto.createHash('sha256').update(guideJS).digest('base64'),
+    script: guideJS,
+    actionIcon: icon(guide.id === 'png' ? 'Download' : 'Copy'),
+    ink:
+      guide.id === 'png' ? '<label>Ink<input type="color" id="ink" value="#4146ff"></label>' : '',
+    steps: guide.steps.map(([a, b]) => '<li><h3>' + a + '</h3><p>' + b + '</p></li>').join(''),
+  }
+  const doc = read('guide.html')
+    .replace(/\{(\w+)\}/g, (_, key) => params[key])
+    .replaceAll(/\{icon:(\w+)\}/g, (_, name) => icon(name))
+  fs.writeFileSync('dist/public/' + guide.slug + '.html', doc)
 }
 module.exports = { homepage }
