@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cloudflare/
+.env*
+.dev.vars*
+*.log
+/*.png
+!/share.png
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

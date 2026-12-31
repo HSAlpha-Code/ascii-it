@@ -1,0 +1,22 @@
+{
+  "name": "ascii-it",
+  "version": "1.0.0",
+  "description": "Free local image to ASCII editor and site",
+  "scripts": {
+    "test": "node site-test.cjs && node test.cjs",
+    "build": "node build.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.98.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}

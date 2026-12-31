@@ -1,0 +1,414 @@
+/* The horizon fills the gap between the wordmark and the keys. */
+.stripe {
+  --mist: #c6cbff;
+  --ridge: #9da6ff;
+  --key-base: #d5d8e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--head, 88px);
+  gap: clamp(15px, 2.65vw, 44px);
+  padding-top: var(--gap, 12px);
+}
+.dark .stripe {
+  --mist: #424773;
+  --ridge: #717adb;
+  --key-base: #36394e;
+}
+.wordmark {
+  width: clamp(164px, 14.25vw, 212px);
+  flex: none;
+}
+.wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.blue-ink {
+  fill: var(--blue);
+}
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.stripe .key {
+  --base: var(--key-base);
+  background: var(--card, white);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 38px;
+  border: 1px solid var(--edge, #dcdfe8);
+  font:
+    600 13px/1 Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--mid, #3a4153);
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow:
+    0 3px 0 var(--base),
+    0 5px 5px #1e257908;
+  transform: translateY(-1px);
+  transition:
+    transform 0.13s,
+    box-shadow 0.13s,
+    background 0.13s;
+}
+.stripe .key svg {
+  width: 17px;
+  height: 17px;
+}
+.stripe .key.local svg {
+  color: #0caa79;
+  stroke-width: 2.2;
+}
+.stripe #theme {
+  padding: 0;
+  width: 40px;
+}
+.stripe .key:hover:not(:disabled) {
+  color: var(--blue);
+  border-color: var(--ridge);
+  --base: var(--ridge);
+}
+.stripe .key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--base);
+}
+.stripe .enter {
+  background: var(--blue);
+  color: white;
+  border-color: #363bdc;
+  --base: #272bba;
+}
+.stripe .enter:hover:not(:disabled) {
+  color: white;
+  background: #3035db;
+  --base: #181b87;
+  border-color: #272bba;
+}
+.stripe .landscape,
+.stripe .landscape:is(:active, :hover) {
+  position: relative;
+  min-width: 0;
+  flex: auto;
+  display: block;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--mist);
+  border-radius: 4px;
+  cursor: pointer;
+  transform: none;
+  container-type: inline-size;
+}
+.stripe .sprites {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.scenery {
+  position: absolute;
+  inset: 0 0 12%;
+  pointer-events: none;
+}
+.scenery:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mist) 6% 94%, transparent);
+}
+.scenery:after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 14px,
+    currentColor 14px 21px,
+    transparent 21px 26px,
+    currentColor 26px 28px,
+    transparent 28px 81px,
+    currentColor 81px 84px,
+    transparent 84px 134px
+  );
+  opacity: 0.7;
+}
+.scenery svg {
+  position: absolute;
+  bottom: 2px;
+  shape-rendering: crispEdges;
+  height: auto;
+}
+.puff.p1 {
+  width: 40px;
+  left: 15%;
+  bottom: 54%;
+}
+.puff.p2 {
+  width: 29px;
+  right: 22%;
+  bottom: 64%;
+}
+.grove {
+  color: var(--ridge);
+  width: 45px;
+}
+.grove1 {
+  left: 4%;
+}
+.grove2 {
+  right: 5%;
+}
+.tuft {
+  width: 13px;
+  color: var(--ridge);
+}
+.t1 {
+  left: 27%;
+}
+.t2 {
+  right: 30%;
+}
+.t3 {
+  left: 41%;
+  width: 10px;
+}
+.twinkle {
+  width: 11px;
+  color: var(--ridge);
+}
+.twinkle.tiny {
+  left: 34%;
+  bottom: 55%;
+  width: 9px;
+}
+.twinkle.star {
+  color: var(--blue);
+  bottom: 50%;
+  width: 14px;
+  left: calc(50% + 39px);
+}
+.twinkle.pair {
+  bottom: 34%;
+  left: calc(50% + 55px);
+  width: 8px;
+}
+.mascot {
+  width: 48px;
+  left: calc(50% - 24px);
+  color: var(--blue);
+  transform-origin: center bottom;
+  overflow: visible;
+}
+.tail {
+  transform-origin: 10px 11px;
+}
+.landscape:hover .tail {
+  animation: wag 0.56s steps(3) infinite alternate;
+}
+.landscape:hover .star {
+  animation: glint 0.68s steps(4) infinite alternate;
+}
+.love {
+  color: #f14688;
+  opacity: 0;
+  width: 16px;
+  left: calc(50% + 40px);
+}
+.landscape.leap .mascot {
+  animation: pounce 1.22s both;
+}
+.landscape.leap .star,
+.landscape.leap .pair {
+  animation: collect 1.22s both;
+}
+.landscape.leap .love {
+  animation: heart 1.22s both;
+}
+@keyframes wag {
+  to {
+    transform: rotate(33deg);
+  }
+}
+@keyframes glint {
+  to {
+    transform: scale(0.7);
+  }
+}
+@keyframes pounce {
+  0%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scale(1.1, 0.78);
+  }
+  32% {
+    transform: translate(35px, -15px);
+  }
+  46% {
+    transform: translate(40px) scale(1.06, 0.86);
+  }
+  60% {
+    transform: translate(40px) scaleX(-1);
+  }
+  80% {
+    transform: translate(12px, -9px) scaleX(-1);
+  }
+  92% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes collect {
+  0%,
+  25%,
+  100% {
+    opacity: 1;
+  }
+  30%,
+  94% {
+    opacity: 0;
+  }
+}
+@keyframes heart {
+  0%,
+  30%,
+  88%,
+  100% {
+    opacity: 0;
+    bottom: 50%;
+  }
+  44%,
+  70% {
+    opacity: 1;
+    bottom: 87%;
+  }
+}
+@container (max-width:530px) {
+  .t3,
+  .puff.p2,
+  .twinkle.tiny {
+    display: none;
+  }
+  .grove {
+    width: 38px;
+  }
+  .puff.p1 {
+    left: 21%;
+  }
+  .t1 {
+    left: 33%;
+  }
+  .t2 {
+    right: 17%;
+  }
+}
+@container (max-width:360px) {
+  .grove,
+  .tuft {
+    display: none;
+  }
+  .puff.p1 {
+    width: 27px;
+    left: 8%;
+    bottom: 35%;
+  }
+}
+@container (max-width:180px) {
+  .scenery svg:not(.mascot, .love),
+  .scenery:before,
+  .scenery:after {
+    display: none;
+  }
+  .scenery .mascot {
+    width: 39px;
+    left: calc(50% - 20px);
+    bottom: 9%;
+  }
+  .landscape.leap .mascot {
+    animation: hop 1s;
+  }
+  .love {
+    left: calc(50% - 6px);
+    width: 11px;
+  }
+}
+@keyframes hop {
+  25% {
+    transform: scale(1.1, 0.8);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+  75% {
+    transform: scale(0.94, 1.09);
+  }
+}
+@media (max-width: 900px) {
+  .wordmark {
+    width: 151px;
+  }
+  .keys {
+    gap: 8px;
+  }
+  .stripe .key {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 720px) {
+  .stripe {
+    height: var(--head, 64px);
+    gap: 8px;
+  }
+  .wordmark {
+    width: clamp(118px, 35vw, 159px);
+  }
+  .keys {
+    gap: 7px;
+  }
+  .stripe .key span {
+    display: none;
+  }
+  .stripe .key,
+  .stripe #theme {
+    padding: 0;
+    width: 36px;
+    height: 35px;
+    border-radius: 9px;
+  }
+  .stripe .key svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 340px) {
+  .keys {
+    gap: 5px;
+  }
+  .wordmark {
+    width: 111px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stripe * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .landscape.leap .love {
+    opacity: 1;
+    bottom: 85%;
+  }
+}

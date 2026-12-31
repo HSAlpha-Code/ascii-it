@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{hash}'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+{seo}
+<link rel="icon" href="data:image/svg+xml,{favicon}">
+<style>{fonts}
+{css}{navcss}</style>
+</head>
+<body>
+<header><nav class="wrap stripe" aria-label="Editor tools">
+  {masthead}
+  <div class="keys">
+    <button class="key local" id="privacy" aria-label="Runs locally · Privacy details" title="How your photos stay private">{icon:ShieldCheck}<span>Runs locally</span></button>
+    <button class="key" id="guide" aria-label="Quick guide" title="Quick guide">{icon:BookOpen}<span>Guide</span></button>
+    <button class="key" id="theme" aria-label="Dark mode" title="Dark mode">{icon:Moon}{icon:Sun}</button>
+  </div>
+</nav></header>
+<main class="wrap" aria-label="Image to ASCII editor">
+<section id="preview" class="card" aria-label="Preview">
+ <div id="stage">
+  <div id="viewer"><div id="frame">
+   <canvas id="art" aria-label="Live ASCII rendering" role="img"></canvas>
+   <canvas id="source" role="img" aria-label="Original image" hidden></canvas>
+  </div></div>
+  <div class="tools">
+    <div class="segment" id="viewMode">
+     <button aria-pressed="true" id="ascii">{icon:Grid2X2}ASCII</button>
+     <button aria-pressed="false" id="original">{icon:Image}Original</button>
+    </div>
+    <div class="toolbar">
+     <button id="crop" title="Crop original" aria-label="Crop original image">{icon:Crop}<span>Crop</span></button><i></i>
+     <button id="undo" title="Undo (Ctrl Z)" disabled aria-label="Undo">{icon:Undo2}</button>
+     <button id="redo" title="Redo (Ctrl Shift Z)" disabled aria-label="Redo">{icon:Redo2}</button><i></i>
+     <button id="expand" title="Expand preview" aria-label="Expand preview">{icon:Maximize}{icon:Minimize}</button>
+    </div>
+  </div>
+  <div class="lower">
+    <div class="toolbar zoom">
+     <button id="minus" aria-label="Zoom out" title="Zoom out">{icon:Minus}</button>
+     <button id="zoom" title="Reset zoom">100%</button>
+     <button id="plus" aria-label="Zoom in" title="Zoom in">{icon:Plus}</button>
+    </div>
+    <span class="stats">{icon:Grid3X3}<span id="dimensions"></span></span>
+  </div>
+ </div>
+ <div class="bottom">
+  <div class="file"><img id="thumb" alt="" src="data:image/jpeg;base64,{photo}"><div><b id="filename">kitten.jpg</b><span id="size"></span></div>
+  <button class="subtle" aria-label="Remove image" title="Remove image" id="remove" hidden>{icon:X}</button></div>
+  <div class="actions">
+   <div class="copywrap">
+    <button class="btn" title="Copy text, fit for paste or copy an image" id="copy" aria-expanded="false" aria-controls="copies">{icon:Copy}Copy{icon:ChevronDown}</button>
+    <div id="copies" hidden>
+     <button id="smart">{icon:WandSparkles}<span>Fit for paste<small>Chat, Markdown or terminal</small></span>{icon:ChevronRight}</button>
+     <button id="plain">{icon:Type}<span>Copy text<small>Plain characters for monospace</small></span></button>
+     <button id="rich">{icon:FileType}<span>Copy formatted text<small>For editors that accept HTML</small></span></button>
+     <button id="image">{icon:Image}<span>Copy image<small>Keep colors and spacing intact</small></span></button>
+    </div>
+   </div>
+   <button id="export" class="btn primary">{icon:Download}Export</button>
+  </div>
+ </div>
+</section>
+<aside class="card">
+ <input type="file" id="input" accept="image/jpeg,image/png,image/webp" hidden>
+ <button class="drop" id="pick" title="JPG, PNG or WebP · Up to 25 MB">
+   <span class="uploadIcon">{icon:ImagePlus}</span>
+   <span><strong>Open image</strong><small>Drop a file or paste <kbd id="shortcut">Ctrl V</kbd></small></span>
+ </button>
+ <div class="settings">
+   <div class="row"><h2>Style</h2><button class="subtle" id="reset" title="Restore default settings">{icon:RotateCcw}Reset</button></div>
+   <div class="presets" id="presets"></div>
+ </div>
+ <div class="settings palette">
+   <div class="row"><h2>Color</h2><button class="subtle" id="ink" title="Choose a custom color"></button></div>
+   <div class="colors" id="colors"></div>
+   <input type="color" aria-label="Custom ink color" id="customColor" value="#4146ff" tabindex="-1">
+ </div>
+ <div class="adjust">
+  <div id="ranges"></div><template id="icons">{icon:MoveHorizontal}{icon:Sun}{icon:Contrast}{icon:Proportions}{icon:Focus}{icon:Check}{icon:Pipette}</template>
+  <div class="row switchRow"><label for="invert">{icon:FlipHorizontal2}Invert</label><button id="invert" role="switch" aria-checked="false" aria-label="Invert"></button></div>
+ </div>
+ <button class="more" id="advanced">{icon:SlidersHorizontal}Advanced settings{icon:ChevronRight}</button>
+</aside>
+</main>
+<footer class="legalLinks"><button id="readTerms">Terms and conditions</button><button id="readPrivacy">Privacy</button><a href="https://github.com/HSAlpha-Code/ascii-it" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+<dialog id="dialog" aria-labelledby="heading">
+ <div class="row"><h1 id="heading"></h1><button id="close" class="subtle" aria-label="Close">{icon:X}</button></div>
+ <section class="policy" id="termsText" hidden>{terms}</section>
+ <section class="policy" id="privacyText" hidden>{privacy}</section>
+ <section id="cropPanel" hidden>
+  <div id="aspects" role="group" aria-label="Aspect ratio">
+   <button data-ratio="0">Free</button><button data-ratio="1">1:1</button><button data-ratio="1.3333333333333333">4:3</button><button data-ratio="0.8">4:5</button><button data-ratio="1.7777777777777777">16:9</button><button data-ratio="0.5625">9:16</button>
+  </div>
+  <div id="cropArea"><div id="cropBoard">
+   <canvas id="fullPhoto" aria-label="Original picture"></canvas>
+   <div id="selection" tabindex="0" role="group" aria-label="Move crop with arrow keys" aria-describedby="cropHint">
+    <button data-corner="nw" aria-label="Resize top left"></button><button data-corner="ne" aria-label="Resize top right"></button>
+    <button data-corner="sw" aria-label="Resize bottom left"></button><button data-corner="se" aria-label="Resize bottom right"></button>
+   </div>
+  </div></div>
+  <div class="row"><span id="cropSize" aria-live="polite"></span><button id="fullFrame">{icon:RotateCcw}Full image</button></div>
+  <small id="cropHint"></small>
+  <div class="actions"><button class="btn" id="cancelCrop">Cancel</button><button class="btn primary" id="applyCrop">Apply crop</button></div>
+ </section>
+ <section id="help" hidden>
+  <h3>{icon:ImagePlus} Start with a photo</h3><p>Open, drop or paste one JPG, PNG or WebP up to 25 MB and 50 megapixels. Use Crop to frame a close-up. Reopen Crop and choose Full image to restore the original.</p>
+  <h3>{icon:SlidersHorizontal} Shape the details</h3><p>Width sets the number of characters per line. Try 60 for chat or 160 for a poster. Compare with Original, zoom in and drag to pan. Reset keeps your photo.</p>
+  <h3>{icon:Copy} Keep it lined up</h3><p>Choose <b>Copy → Fit for paste</b> to resize the drawing for a chat or code block. For plain text, use a monospace font, single spacing and no line wrapping. Blocks and Dots need Unicode support.</p>
+  <p>Use PNG for social posts or any app that changes spacing. HTML keeps selectable text and colors in a browser.</p>
+  <button class="btn primary full" id="tryFit">Try Fit for paste {icon:ArrowRight}</button>
+ </section>
+ <section id="safety" hidden>
+  <h3>{icon:ShieldCheck} Your photos stay on this device</h3><p>ASCII IT converts images inside this tab. You can disconnect from the internet and keep working. All fonts, controls and the sample are built into this file.</p>
+  <h3>{icon:HardDrive} No saved photo history</h3><p>The editor uses temporary memory. Remove the image with the × beside its name, reload or close the tab to clear the session. No account, cookies or analytics.</p>
+  <h3>{icon:Clipboard} You choose what leaves</h3><p>Exports contain the rendered art without the original photo or its camera metadata. Copies and downloads can remain in your clipboard history or synced folders. Share them with care.</p>
+  <details><summary>Open source notices</summary><pre>{notices}</pre></details>
+ </section>
+ <section id="extra" hidden>
+  <label for="ramp">Custom characters</label>
+  <input id="ramp" maxlength="64" type="text" spellcheck="false" autocomplete="off" placeholder=" .:-=+*#%@">
+  <small>Enter 2–64 printable ASCII characters from light to dense. A leading space leaves highlights blank. Clear to use the current style.</small>
+  <div id="extraRanges"></div>
+  <div class="row switchRow"><label for="dither">Dithering</label><button id="dither" role="switch" aria-checked="false" aria-label="Dithering"></button></div>
+  <small>Scatter dots between shades for a print-like texture.</small>
+  <div class="actions"><button class="btn" id="back">Cancel</button><button class="btn primary" id="apply">Apply changes</button></div>
+ </section>
+ <section id="fit" hidden>
+  <p>Resize a copy for your destination. Your canvas stays the same.</p>
+  <label for="target">Paste into</label>
+  <select id="target"><option value="chat">Discord · code block</option><option value="github">GitHub · Markdown</option><option value="terminal">Terminal · plain text</option><option value="custom">Custom · plain text</option></select>
+  <div class="pair"><label>Max columns<input id="cols" type="number" min="8" max="320" value="60"></label><label>Character limit<input id="limit" type="number" min="100" max="999999" value="2000" placeholder="None"></label></div>
+  <div class="sample"><pre id="pasteArt"></pre></div>
+  <div class="row" id="counts"></div><small id="advice"></small>
+  <button class="btn primary full" id="fitCopy">{icon:Copy}Copy fitted text</button>
+ </section>
+ <section id="save" hidden>
+  <div class="segment wide" id="formats"><button data-type="png" aria-pressed="true">{icon:Image}PNG</button><button data-type="txt">{icon:FileText}TXT</button><button data-type="html">{icon:CodeXml}HTML</button></div>
+  <div class="sample"><canvas id="mini"></canvas><pre id="miniText" hidden></pre></div>
+  <div class="row" id="exportInfo"></div>
+  <div id="pngOpts">
+   <label for="scale">Resolution</label><select id="scale"><option value="1280">Standard · 1280 px</option><option selected value="2560">High · 2560 px</option><option value="3840">Ultra · 3840 px</option></select>
+   <div class="row switchRow"><label for="alpha">Transparent background</label><button id="alpha" role="switch" aria-checked="false" aria-label="Transparent background"></button></div>
+  </div>
+  <small id="exportAdvice"></small>
+  <button class="btn primary full" id="download">{icon:Download}<span>Download PNG</span></button>
+ </section>
+ <section id="manual" hidden><p>Your browser blocked automatic copying. Select and copy the text below, or export a file.</p><textarea readonly id="manualText" spellcheck="false"></textarea></section>
+</dialog>
+<div id="drag" hidden>{icon:ImagePlus}Drop an image to convert</div>
+<div role="status" id="toast" hidden></div>
+<noscript>Enable JavaScript to run ASCII IT locally.</noscript>
+<script>{script}</script>
+</body></html>
